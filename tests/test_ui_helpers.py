@@ -73,6 +73,11 @@ def test_norm_text_and_token_set():
     assert bbm._token_set(s) == {"direkte", "lan", "verbindung", "geprueft"}
 
 
+def test_window_title_matches_festnetz_check():
+    assert bbm.re.fullmatch(bbm.WINDOW_TITLE_RE, "Festnetz-Check")
+    assert not bbm.re.fullmatch(bbm.WINDOW_TITLE_RE, "Breitbandmessung")
+
+
 def test_try_get_checked_state():
     c = Control(name="x", control_type="CheckBox", toggle_state=1)
     assert bbm._try_get_checked_state(c) is True

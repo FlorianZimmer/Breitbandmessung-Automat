@@ -28,7 +28,7 @@ def _log(msg: str):
     LOGFILE.write_text(LOGFILE.read_text(encoding="utf-8") + msg + "\n" if LOGFILE.exists() else msg + "\n", encoding="utf-8")
 
 
-WINDOW_TITLE_RE = r".*Breitbandmessung.*"
+WINDOW_TITLE_RE = r".*Festnetz-Check.*"
 
 DISCLAIMER_LABELS = [
     "Direkte LAN-Verbindung geprüft?",
@@ -575,7 +575,7 @@ def connect_main_window():
         score = 0
         try:
             title = (w.window_text() or "").strip()
-            if title == "Breitbandmessung":
+            if title == "Festnetz-Check":
                 score += 50
             if "mozilla firefox" in title.lower():
                 score -= 50
